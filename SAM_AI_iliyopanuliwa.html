@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152f">
+<title>SAM AI</title>
+<style>
+:root{--bg:#07152f;--panel:#102448;--panel2:#152e59;--blue:#3d8bff;--cyan:#55d7f2;--txt:#f4f7ff;--muted:#aebed8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#061127,#0b1e40 65%,#07152f);color:var(--txt);font-family:system-ui,Arial,sans-serif}
+header{padding:22px 18px 16px;border-bottom:1px solid #29436a;position:sticky;top:0;background:#081832ed;backdrop-filter:blur(10px);z-index:2}
+.brand{font-size:28px;font-weight:850;letter-spacing:1px}.brand span{color:var(--cyan)}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+main{max-width:850px;margin:auto;padding:18px}.welcome{padding:20px;border:1px solid #31527e;border-radius:18px;background:linear-gradient(130deg,#15396b,#102448);margin-bottom:18px}
+h1{font-size:23px;margin:0 0 7px}.welcome p{margin:0;color:#d2def2;line-height:1.5}
+h2{font-size:17px;margin:22px 0 11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid #29466f;border-radius:14px;padding:14px;min-height:94px;cursor:pointer;color:var(--txt);text-align:left}
+.tile:active{transform:scale(.985);background:var(--panel2)}.emoji{font-size:23px}.tile b{display:block;margin:6px 0 3px}.tile small{color:var(--muted);line-height:1.35}
+.panel{background:var(--panel);border:1px solid #29466f;border-radius:16px;padding:15px;margin-top:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:9px 0 6px}
+select,input,textarea{width:100%;background:#071832;border:1px solid #36547e;border-radius:10px;padding:12px;color:white;font:inherit}
+textarea{min-height:100px;resize:vertical}button.primary{background:linear-gradient(90deg,#2878ed,#16a9d1);border:0;color:white;font-weight:750;padding:12px 18px;border-radius:11px;margin-top:10px;width:100%;font-size:15px}
+#result{white-space:pre-wrap;line-height:1.55;color:#e3edff;margin-top:12px;min-height:35px}
+.note{font-size:12px;color:#aebed8;line-height:1.5;margin-top:14px}.tag{display:inline-block;border:1px solid #3b679e;border-radius:30px;padding:4px 9px;font-size:11px;color:#bdefff;margin:8px 5px 0 0}
+footer{text-align:center;color:#8298ba;font-size:12px;padding:24px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand">SAM <span>AI</span></div><div class="sub">Msaidizi wako wa kujifunza, kuunda na kufanya kazi</div></header>
+<main>
+<section class="welcome"><h1>Karibu SAM AI 👋</h1><p>Chagua unachotaka kufanya. SAM AI imeandaliwa kusaidia masomo, TEHAMA, ubunifu, kazi na biashara.</p><span class="tag">Kiswahili</span><span class="tag">English</span><span class="tag">SAM AI TEACHER</span></section>
+<h2>Uwezo wa SAM AI</h2>
+<div class="grid">
+<button class="tile" onclick="choose('Mwalimu wa masomo')"><span class="emoji">🎓</span><b>Mwalimu wa masomo</b><small>Hisabati, sayansi, lugha na masomo mengine.</small></button>
+<button class="tile" onclick="choose('Mwalimu wa TEHAMA')"><span class="emoji">💻</span><b>TEHAMA / IT</b><small>Kompyuta, Office, programming, mitandao na usalama.</small></button>
+<button class="tile" onclick="choose('Kutengeneza programu na tovuti')"><span class="emoji">📱</span><b>Programu na tovuti</b><small>Jifunze na tengeneza apps, websites na mifumo.</small></button>
+<button class="tile" onclick="choose('Kuandika')"><span class="emoji">✍️</span><b>Kuandika</b><small>Barua, CV, ripoti, vitabu na matangazo.</small></button>
+<button class="tile" onclick="choose('Kutafsiri lugha')"><span class="emoji">🌍</span><b>Tafsiri</b><small>Tafsiri Kiswahili, Kiingereza na lugha nyingine.</small></button>
+<button class="tile" onclick="choose('Mawazo ya picha na ubunifu')"><span class="emoji">🎨</span><b>Picha na ubunifu</b><small>Andaa mawazo na maelezo ya picha za kutengeneza.</small></button>
+<button class="tile" onclick="choose('Biashara na fedha')"><span class="emoji">📈</span><b>Biashara</b><small>Mpango wa biashara, masoko na hesabu.</small></button>
+<button class="tile" onclick="choose('Mitihani na mazoezi')"><span class="emoji">📝</span><b>Mitihani</b><small>Maswali ya mazoezi, majibu na ufafanuzi.</small></button>
+<button class="tile" onclick="choose('Utafiti na mawazo')"><span class="emoji">🔎</span><b>Utafiti na mawazo</b><small>Kupanga miradi na kuchambua mada.</small></button>
+</div>
+<section class="panel">
+<h2 style="margin-top:0">Anza kuzungumza na SAM AI</h2>
+<label for="mode">Unataka SAM akusaidie kwenye nini?</label>
+<select id="mode"><option>Swali la kawaida</option><option>Mwalimu wa TEHAMA</option><option>Mwalimu wa masomo</option><option>Programming na coding</option><option>Kuandika</option><option>Kutafsiri</option><option>Biashara</option><option>Mitihani na mazoezi</option></select>
+<label for="question">Andika swali au kazi yako</label>
+<textarea id="question" placeholder="Mfano: Nifundishe HTML hatua kwa hatua kuanzia mwanzo..."></textarea>
+<button class="primary" onclick="send()">Tuma ombi</button>
+<div id="result">Utaona majibu hapa baada ya kuunganishwa na huduma ya AI.</div>
+<p class="note">Toleo hili ni mfano wa muonekano na mpangilio wa SAM AI. Bado halijaunganishwa na injini ya AI, hivyo haliwezi kutoa majibu halisi, kutengeneza picha, kusikiliza sauti au kutafuta mtandaoni mpaka huduma hizo ziunganishwe.</p>
+</section>
+<footer>SAM AI • Jifunze zaidi. Unda zaidi. Fanya zaidi.</footer>
+</main>
+<script>
+function choose(v){document.getElementById('mode').value=v;document.getElementById('question').focus();document.getElementById('result').textContent='Umechagua: '+v+'. Andika unachohitaji kisha tuma ombi.'}
+function send(){let q=document.getElementById('question').value.trim();let m=document.getElementById('mode').value;document.getElementById('result').textContent=q?'Ombi lako limeandaliwa: '+m+'.\n\nIli SAM AI ijibu swali hili kwa akili bandia, hatua inayofuata ni kuunganisha huduma ya AI. Kwa sasa hili ni toleo la majaribio la muonekano tu.':'Tafadhali andika swali au kazi yako kwanza.'}
+</script></body></html>
